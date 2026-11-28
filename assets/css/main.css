@@ -881,3 +881,68 @@ noscript {
   text-decoration: none;
   white-space: nowrap;
 }
+
+/* ═══ الجوال: شريط القائمة بعرض الشاشة كاملاً، وملاحظة النسخة التجريبية ═══ */
+.mnote,
+.mfoot {
+  display: none;
+}
+@media (max-width: 720px) {
+  aside {
+    align-self: stretch;
+    width: 100%;
+    justify-content: space-evenly;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+  }
+  .nav {
+    flex: 1 1 0;
+    justify-content: center;
+    font-size: 12px;
+    padding: 6px 2px;
+    min-height: 56px;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .nav svg {
+    width: 22px;
+    height: 22px;
+  }
+  .mnote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0d1c3d;
+    color: #c9d3e6;
+    font-size: 12.5px;
+    line-height: 1.6;
+    padding: 8px 16px;
+  }
+  .mnote .fb {
+    flex: none;
+    background: var(--or);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .mfoot {
+    display: flex;
+    justify-content: center;
+    padding: 0 16px 28px;
+  }
+  .mfoot button {
+    background: none;
+    border: 0;
+    color: var(--mute);
+    text-decoration: underline;
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
