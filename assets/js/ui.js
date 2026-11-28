@@ -180,6 +180,26 @@
     }
   });
 
+  /* الجوال: القائمة الجانبية تصير شريطاً سفلياً، فننقل ملاحظة النسخة التجريبية ورابط الرأي إلى أعلى الصفحة
+     وزر «ابدأ من جديد» إلى أسفلها. يُخفيها التنسيق على الحاسوب. */
+  document.addEventListener('DOMContentLoaded', () => {
+    const main = $('main.main');
+    if (!main) return;
+    const url = M.CONFIG.feedbackUrl;
+    const note = document.createElement('div');
+    note.className = 'mnote';
+    note.innerHTML =
+      '<span>نسخة تجريبية ببيانات ومنصات وهمية، تُحفظ في متصفحك فقط.</span>' +
+      (url
+        ? `<a class="fb" href="${esc(url)}" target="_blank" rel="noopener">شاركنا رأيك<span class="sr"> (يفتح في نافذة جديدة)</span></a>`
+        : '');
+    main.prepend(note);
+    const foot = document.createElement('div');
+    foot.className = 'mfoot';
+    foot.innerHTML = '<button type="button" data-act="reset">ابدأ من جديد</button>';
+    main.append(foot);
+  });
+
   /* رابط الرأي: زر القائمة الجانبية، وروابط الصفحة الأولى، وتذكير واحد بعد تجربة ثلاث صفحات */
   document.addEventListener('DOMContentLoaded', () => {
     const url = M.CONFIG.feedbackUrl;
