@@ -225,7 +225,7 @@
           const t = $('.toast');
           if (!t || t.innerHTML) return;
           localStorage.setItem('muathal-fb-asked', '1');
-          t.innerHTML = `<span>جرّبت مؤثل؟ رأيك في دقيقتين يساعدنا.</span>${link('', 'شاركنا رأيك')}`;
+          t.innerHTML = `<span>جرّبت مؤثل؟ رأيك في ثلاث دقائق يساعدنا.</span>${link('', 'شاركنا رأيك')}`;
           setTimeout(() => {
             t.innerHTML = '';
           }, 12000);
