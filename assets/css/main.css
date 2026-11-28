@@ -1007,11 +1007,56 @@ noscript {
   }
 }
 
-/* جدول التحليل الموسع على الجوال: آخر عمود بيانات عادي (لا زر حذف) */
+/* جدول التحليل الموسع على الجوال: بطاقة شبكية لكل صك
+   سطر 1: الاسم والمنصة · سطر 2: بيانات الصك (4 خانات) · سطر 3: مؤشرات مؤثل (4 خانات) */
 @media (max-width: 720px) {
+  .stack-all tr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 6px;
+    padding: 14px;
+  }
+  .stack-all td {
+    padding: 0;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stack-all td::before {
+    font-size: 11px;
+  }
+  .stack-all td:first-child {
+    grid-column: 1 / 4;
+    padding: 0;
+  }
+  .stack-all td:first-child::before,
+  .stack-all td:nth-child(2)::before {
+    display: none;
+  }
+  .stack-all td:nth-child(2) {
+    grid-column: 4 / 5;
+    align-items: flex-end;
+    justify-content: center;
+    color: var(--mute);
+    font-size: 12.5px;
+  }
+  .stack-all td.calc {
+    background: var(--paper2, #f3f5f9);
+    padding: 8px 6px;
+    align-items: center;
+    text-align: center;
+    font-weight: 700;
+  }
+  .stack-all td.calc::before {
+    color: var(--or-ink);
+    font-weight: 700;
+    direction: ltr;
+  }
+  .stack-all td.calc:nth-child(7) {
+    border-radius: 0 10px 10px 0;
+  }
   .stack-all td:last-child {
     grid-column: auto;
-    align-items: stretch;
+    align-items: center;
+    border-radius: 10px 0 0 10px;
   }
   .stack-all td:last-child::before {
     display: block;
