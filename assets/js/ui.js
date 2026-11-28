@@ -3,8 +3,13 @@
   'use strict';
   const { esc, money, nf, pos, parse, today, sk } = M;
 
-  /* إعدادات: ضع رابط صفحة الرأي هنا ليظهر رابط «رأيك في التجربة» في القائمة */
-  M.CONFIG = Object.assign({ feedbackUrl: '' }, window.MUATHAL_CONFIG || {});
+  /* ═══ رابط نموذج الرأي ═══
+     ضع رابط نموذجك (Google Forms أو غيره) بين علامتي التنصيص في السطر التالي، ثم احفظ.
+     يظهر عندها: زر في القائمة الجانبية، ورابط في الصفحة الأولى، وتذكير واحد بعد تجربة ثلاث صفحات.
+     اتركه فارغاً '' لإخفاء كل ذلك. */
+  const FEEDBACK_URL = 'https://forms.gle/Ry3igvFEQqesMCgJ9';
+
+  M.CONFIG = Object.assign({ feedbackUrl: FEEDBACK_URL }, window.MUATHAL_CONFIG || {});
 
   const $ = (q) => document.querySelector(q);
   M.$ = $;
@@ -175,11 +180,38 @@
     }
   });
 
-  /* رابط صفحة الرأي في القائمة الجانبية، إن وُضع في الإعدادات */
+  /* رابط الرأي: زر القائمة الجانبية، وروابط الصفحة الأولى، وتذكير واحد بعد تجربة ثلاث صفحات */
   document.addEventListener('DOMContentLoaded', () => {
-    const slot = $('[data-feedback]');
-    if (slot && M.CONFIG.feedbackUrl) {
-      slot.innerHTML = `<a href="${esc(M.CONFIG.feedbackUrl)}">رأيك في التجربة</a>`;
+    const url = M.CONFIG.feedbackUrl;
+    if (!url) return;
+    const link = (cls, text) =>
+      `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}<span class="sr"> (يفتح في نافذة جديدة)</span></a>`;
+    document.querySelectorAll('[data-feedback]').forEach((el) => {
+      el.innerHTML = link('fb', 'شاركنا رأيك');
+    });
+    document.querySelectorAll('[data-feedback-cta]').forEach((el) => {
+      el.hidden = false;
+      el.innerHTML = link('lnk-ink', 'شاركنا رأيك في التجربة');
+    });
+    /* التذكير: يظهر مرة واحدة فقط، بعد أن يفتح الزائر ثلاث صفحات مختلفة */
+    try {
+      const page = document.body.dataset.page;
+      const seen = new Set(JSON.parse(localStorage.getItem('muathal-pages') || '[]'));
+      seen.add(page);
+      localStorage.setItem('muathal-pages', JSON.stringify([...seen]));
+      if (seen.size >= 3 && !localStorage.getItem('muathal-fb-asked') && page !== 'intro') {
+        setTimeout(() => {
+          const t = $('.toast');
+          if (!t || t.innerHTML) return;
+          localStorage.setItem('muathal-fb-asked', '1');
+          t.innerHTML = `<span>جرّبت مؤثل؟ رأيك في دقيقتين يساعدنا.</span>${link('', 'شاركنا رأيك')}`;
+          setTimeout(() => {
+            t.innerHTML = '';
+          }, 12000);
+        }, 4000);
+      }
+    } catch (e) {
+      /* المتصفح يمنع التخزين: لا تذكير */
     }
   });
 })((window.Muathal = window.Muathal || {}));
