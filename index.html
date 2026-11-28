@@ -3,108 +3,122 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>تحليل محفظتي · مؤثل</title>
+    <title>المقدمة · مؤثل</title>
     <meta
       name="description"
       content="مؤثل: نموذج تجريبي لمتابعة الصكوك من كل المنصات في مكان واحد. بيانات وهمية."
     />
-    <link rel="preconnect" href="https://forms.gle/Ry3igvFEQqesMCgJ9
-" />
-    <link rel="preconnect" href="https://forms.gle/Ry3igvFEQqesMCgJ9
-" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://forms.gle/Ry3igvFEQqesMCgJ9
-/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;family=Noto+Kufi+Arabic:wght@500;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;family=Noto+Kufi+Arabic:wght@500;700;800&amp;display=swap"
     />
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
-  <body data-page="analysis">
+  <body data-page="intro">
     <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-    <div class="app">
-      <aside>
-        <div class="logo" aria-hidden="true">مؤثل</div>
-        <nav aria-label="أقسام مؤثل" style="display: contents">
-          <a class="nav" href="index.html">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              aria-hidden="true"
+    <main id="main">
+      <section class="ihero">
+        <div class="itext">
+          <div class="logo" aria-hidden="true">مؤثل</div>
+          <h1 class="ih">الأثل يمدّ جذوره قبل أن يمدّ ظلّه</h1>
+          <p>
+            شجرة صحراوية تضرب جذورها عميقاً في الأرض، فتثبت وتعمّر طويلاً. والاستثمار مثلها: يُبنى بالصبر
+            والمتابعة. ومن الأثل أخذنا الاسم، فالعرب تقول «تأثّل المال» إذا جمعه واتخذه أصلاً ثابتاً.
+          </p>
+          <p>مؤثل يجمع صكوكك من كل المنصات في مكان واحد، لترى كيف تكبر حتى يحلّ استحقاقها.</p>
+          <div class="row">
+            <a
+              class="btn"
+              href="portfolio.html"
+              data-act="start"
+              style="
+                font-size: 17px;
+                padding: 13px 26px;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+              "
             >
-              <path d="M12 21v-8M12 13c-4 0-7-2.5-7-6 3 0 7 1.5 7 6zM12 11c0-4 2.5-7 7-7 0 4-3 7-7 7z" />
-            </svg>
-            المقدمة
-          </a>
-          <a class="nav" href="portfolio.html">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 7h16v12H4zM8 7V5h8v2M4 12h16" />
-            </svg>
-            محفظتي
-          </a>
-          <a class="nav" href="analysis.html" aria-current="page">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M5 20V11M11 20V5M17 20v-6M3 20h18" />
-            </svg>
-            تحليل محفظتي
-          </a>
-          <a class="nav" href="available.html">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 5h16M4 10h16M4 15h10M4 20h7" />
-            </svg>
-            المنصات
-          </a>
-          <a class="nav" href="calendar.html">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4" />
-            </svg>
-            الاستحقاقات
-          </a>
-        </nav>
-        <div class="foot">
-          <span>نسخة تجريبية ببيانات ومنصات وهمية، تُحفظ في متصفحك فقط.</span>
-          <span data-feedback></span>
-          <button type="button" data-act="reset">ابدأ من جديد</button>
+              جرّب ببيانات وهمية
+            </a>
+            <a class="lnk" href="#sukuk">ما الصكوك؟</a>
+          </div>
         </div>
-      </aside>
-
-      <main class="main" id="main" tabindex="-1">
-        <!-- الشريط الكحلي: يملؤه سكربت الصفحة (العنوان وسلّم الاستحقاقات) -->
-        <div class="band" id="band"></div>
-        <!-- المحتوى: يملؤه سكربت الصفحة -->
-        <div class="sheet" id="sheet"></div>
-      </main>
-    </div>
+        <div class="tree">
+          <svg viewBox="0 0 400 440" aria-hidden="true">
+            <g stroke="rgba(255,255,255,.28)" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M200 300C200 340 170 360 130 392" />
+              <path d="M200 300C205 350 240 372 286 402" />
+              <path d="M200 300C198 360 201 392 196 428" />
+              <path d="M190 304C160 320 112 330 70 346" />
+              <path d="M210 304C250 318 300 326 340 340" />
+            </g>
+            <g fill="#fff">
+              <circle cx="130" cy="392" r="5" />
+              <circle cx="286" cy="402" r="8" />
+              <circle cx="196" cy="428" r="4" />
+              <circle cx="70" cy="346" r="6" />
+            </g>
+            <circle cx="340" cy="340" r="6" fill="#F9751B" />
+            <line x1="16" x2="384" y1="300" y2="300" stroke="rgba(255,255,255,.45)" stroke-width="1.5" />
+            <g stroke="#C9B79C" stroke-linecap="round" fill="none">
+              <path d="M200 300L199 214" stroke-width="12" />
+              <path d="M199 226L160 160" stroke-width="7" />
+              <path d="M200 220L242 150" stroke-width="7" />
+              <path d="M199 214L204 118" stroke-width="6" />
+            </g>
+            <g class="canopy">
+              <ellipse cx="200" cy="128" rx="98" ry="56" fill="#5E7F70" />
+              <ellipse cx="138" cy="160" rx="62" ry="38" fill="#56766A" />
+              <ellipse cx="264" cy="156" rx="64" ry="40" fill="#56766A" />
+              <ellipse cx="200" cy="92" rx="72" ry="42" fill="#7D9C8D" />
+              <ellipse cx="160" cy="114" rx="52" ry="32" fill="#6F8F80" />
+              <ellipse cx="244" cy="110" rx="54" ry="34" fill="#6F8F80" />
+              <ellipse cx="204" cy="70" rx="40" ry="24" fill="#93B0A2" />
+            </g>
+          </svg>
+        </div>
+      </section>
+      <section class="isec" id="sukuk" tabindex="-1">
+        <h2 style="font-size: clamp(24px, 3vw, 32px)">ما الصكوك الإسلامية؟</h2>
+        <p>
+          الصك شهادة بقيمة متساوية تمثّل حصة في ملكية أصل أو مشروع أو منفعة. حين تشتري صكاً تصبح شريكاً في ذلك
+          الأصل، وتحصل على نصيبك من عائده خلال مدته، ثم يعود إليك رأس مالك عند الاستحقاق.
+        </p>
+        <div class="facts">
+          <div>
+            <h3>ملكية لا قرض</h3>
+            <p>السند دين يعود بفائدة. أما الصك فحصة في أصل حقيقي، وعائده ربح من ذلك الأصل.</p>
+          </div>
+          <div>
+            <h3>مدة ثم استحقاق</h3>
+            <p>
+              لكل صك مدة معلومة وتاريخ استحقاق، وقد يوزّع عائده دورياً كل ربع سنة أو نصفها أو مرة في السنة.
+            </p>
+          </div>
+          <div>
+            <h3>له مخاطر كأي استثمار</h3>
+            <p>قد يتأخر العائد أو يتعثر المشروع. والاكتتاب يكون في المنصة المرخّصة نفسها، لا في مؤثل.</p>
+          </div>
+        </div>
+        <div class="ifoot">
+          <a
+            class="btn"
+            href="portfolio.html"
+            data-act="start"
+            style="text-decoration: none; display: inline-flex; align-items: center"
+          >
+            جرّب ببيانات وهمية
+          </a>
+          <span data-feedback-cta hidden></span>
+          <span class="s">
+            مؤثل أداة وصفية: لا توصية، ولا مشورة، ولا اكتتاب. ما تُدخله يبقى في متصفحك وحده.
+          </span>
+        </div>
+      </section>
+    </main>
 
     <noscript>هذا النموذج يحتاج تفعيل JavaScript في المتصفح.</noscript>
     <div class="toast" role="status" aria-live="polite"></div>
@@ -113,6 +127,6 @@
     <script src="assets/js/data.js"></script>
     <script src="assets/js/core.js"></script>
     <script src="assets/js/ui.js"></script>
-    <script src="assets/js/pages/analysis.js"></script>
+    <script src="assets/js/pages/intro.js"></script>
   </body>
 </html>
