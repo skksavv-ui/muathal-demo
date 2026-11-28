@@ -21,6 +21,12 @@
   } = M;
   M.ensureStarted();
 
+  /* العائد السنوي البسيط (AR): عائد الاستثمار موزّعاً على سنة. صيغة مالية عامة، لا من معادلات مؤثل الخاصة. */
+  const ar = (r) => {
+    const m = pos(r.m);
+    return m > 0 && r.roi !== '' ? nf.format(Math.round(((pos(r.roi) * 12) / m) * 100) / 100) + '٪' : '—';
+  };
+
   function render() {
     const R = S.rows;
     const tot = R.reduce((a, r) => a + pos(r.amt), 0),
@@ -41,7 +47,7 @@
 
     $('#sheet').innerHTML =
       `<section class="sec" aria-labelledby="h-mine"><div class="hd"><h2 id="h-mine">صكوكي</h2><button type="button" class="ghost" data-act="paste">لصق من Excel</button></div>
- <div class="paper"><div class="scroll"><table class="stack"><thead><tr><th scope="col">الصك</th><th scope="col">المنصة</th><th scope="col">القطاع</th><th scope="col">المبلغ (ر.س)</th><th scope="col">عائد الاستثمار ٪</th><th scope="col">المدة (شهر)</th><th scope="col">الاستحقاق</th><th scope="col" class="n calc">العائد المتوقع</th><th scope="col" class="n calc">المتبقي</th><th scope="col" class="calc">مؤشرات مؤثل</th><th scope="col"><span class="sr">حذف</span></th></tr></thead><tbody>
+ <div class="paper"><div class="scroll"><table class="stack"><thead><tr><th scope="col">الصك</th><th scope="col">المنصة</th><th scope="col">القطاع</th><th scope="col">المبلغ (ر.س)</th><th scope="col">عائد الاستثمار ٪</th><th scope="col">المدة (شهر)</th><th scope="col">الاستحقاق</th><th scope="col" class="n calc">العائد السنوي</th><th scope="col" class="n calc">العائد المتوقع</th><th scope="col" class="n calc">المتبقي</th><th scope="col" class="calc">مؤشرات مؤثل</th><th scope="col"><span class="sr">حذف</span></th></tr></thead><tbody>
  ${R.map((r, i) => {
    const d = days(r.mat);
    return `<tr><td><input class="in w" data-i="${i}" data-k="n" value="${esc(r.n)}" placeholder="اسم الصك" maxlength="120" aria-label="اسم الصك">${r.from ? '<div class="src">مضاف من المنصات</div>' : ''}</td>
@@ -51,7 +57,7 @@
  <td><input class="in m" inputmode="decimal" data-i="${i}" data-k="roi" value="${esc(r.roi)}" aria-label="${lbl(r, 'عائد الاستثمار بالنسبة المئوية')}"></td>
  <td><input class="in m" inputmode="numeric" data-i="${i}" data-k="m" value="${esc(r.m)}" aria-label="${lbl(r, 'المدة بالشهور')}"></td>
  <td><input class="in d" type="date" data-i="${i}" data-k="mat" value="${esc(r.mat)}" aria-label="${lbl(r, 'تاريخ الاستحقاق')}"></td>
- <td class="n calc">${money((pos(r.amt) * pos(r.roi)) / 100)}</td><td class="n calc">${d === null ? '—' : d < 0 ? 'حلّ' : d + ' يوماً'}</td><td class="calc pend">تحسبها طبقة المعادلات</td>
+ <td class="n calc">${ar(r)}</td><td class="n calc">${money((pos(r.amt) * pos(r.roi)) / 100)}</td><td class="n calc">${d === null ? '—' : d < 0 ? 'حلّ' : d + ' يوماً'}</td><td class="calc pend">تحسبها طبقة المعادلات</td>
  <td><button type="button" class="x" data-act="del" data-i="${i}" aria-label="حذف ${esc(r.n) || 'الصك'}">✕</button></td></tr>`;
  }).join('')}
  </tbody></table><datalist id="secs">${SECS.map((x) => `<option value="${x}">`).join('')}</datalist></div>

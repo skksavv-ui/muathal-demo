@@ -210,6 +210,7 @@
       el.innerHTML = link('fb', 'شاركنا رأيك');
     });
     document.querySelectorAll('[data-feedback-cta]').forEach((el) => {
+      if (el.innerHTML.trim()) return;
       el.hidden = false;
       el.innerHTML = link('lnk-ink', 'شاركنا رأيك في التجربة');
     });

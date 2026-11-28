@@ -68,6 +68,9 @@
           : n <= 10
             ? n + ' صكوك'
             : n + ' صكاً';
+  /* «6 أشهر» لا «6 شهراً»: من 3 إلى 10 بجمع القلة، وما سواها بالمفرد المنصوب */
+  const mo = (n) =>
+    n === 1 ? 'شهر واحد' : n === 2 ? 'شهران' : n >= 3 && n <= 10 ? n + ' أشهر' : n + ' شهراً';
   const yrs = (n) => (n === 1 ? 'سنة واحدة' : n === 2 ? 'سنتين' : n + (n <= 10 ? ' سنوات' : ' سنة'));
   const uid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const secOf = (r) => r.sec || (OFFERS.find((o) => o.id === r.from) || {}).sec || 'غير محدد';
@@ -119,6 +122,7 @@
   };
 
   Object.assign(M, {
+    mo,
     nf,
     money,
     esc,

@@ -946,3 +946,74 @@ noscript {
     min-height: 44px;
   }
 }
+
+/* ═══ صفحة التحليل الموسع ═══ */
+.code {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--mute);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.xway {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 48px);
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+.xbig {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.xgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 clamp(16px, 3vw, 36px);
+}
+.xcard {
+  border-top: 2px solid var(--ink);
+  padding: 14px 0 18px;
+}
+.xcard h3 {
+  margin: 4px 0 6px;
+}
+.xcard p {
+  margin: 0;
+  color: var(--mute);
+  line-height: 1.8;
+  font-size: 14.5px;
+}
+.xcode {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--or-ink);
+  direction: ltr;
+  text-align: right;
+}
+.xask {
+  align-items: flex-start;
+}
+@media (max-width: 720px) {
+  .xway {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* جدول التحليل الموسع على الجوال: آخر عمود بيانات عادي (لا زر حذف) */
+@media (max-width: 720px) {
+  .stack-all td:last-child {
+    grid-column: auto;
+    align-items: stretch;
+  }
+  .stack-all td:last-child::before {
+    display: block;
+  }
+}

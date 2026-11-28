@@ -39,7 +39,7 @@
  ${
    L.map((o) => {
      const f = S.favs.includes(o.id);
-     return `<tr><td><button type="button" class="star" aria-pressed="${f}" data-act="fav" data-k="${o.id}" aria-label="المفضلة: ${o.n}">${f ? '★' : '☆'}</button></td><td><b>${o.n}</b></td><td>${PF[o.pf]}</td><td>${o.sec}</td><td>${o.dist}</td><td class="n">${nf.format(o.ay)}٪</td><td class="n">${nf.format(o.roi)}٪</td><td class="n">${o.m} شهراً</td><td class="n">${o.mat || '—'}</td><td class="n">${o.sz} مليون</td><td><span class="dot ${o.st}">${ST[o.st]}</span></td>
+     return `<tr><td><button type="button" class="star" aria-pressed="${f}" data-act="fav" data-k="${o.id}" aria-label="المفضلة: ${o.n}">${f ? '★' : '☆'}</button></td><td><b>${o.n}</b></td><td>${PF[o.pf]}</td><td>${o.sec}</td><td>${o.dist}</td><td class="n">${nf.format(o.ay)}٪</td><td class="n">${nf.format(o.roi)}٪</td><td class="n">${M.mo(o.m)}</td><td class="n">${o.mat || '—'}</td><td class="n">${o.sz} مليون</td><td><span class="dot ${o.st}">${ST[o.st]}</span></td>
  <td>${inPf(o.id) ? '<span class="have">في محفظتي</span>' : `<button type="button" class="add" data-act="addoffer" data-k="${o.id}">أضف إلى محفظتي<span class="sr">: ${o.n}</span></button>`}</td></tr>`;
    }).join('') ||
    `<tr><td colspan="12" class="s" style="padding:24px 18px">${S.pf === 'fav' ? 'لا صكوك في مفضلتك هنا. اضغط ☆ بجانب أي صك لتضيفه.' : 'لا صكوك في هذا التبويب.'}</td></tr>`
@@ -78,7 +78,7 @@
       if (!o) return;
       M.modal(
         'أضف إلى محفظتي',
-        `<p class="s" style="margin:0">${o.n} · ${PF[o.pf]} · عائد الاستثمار ${nf.format(o.roi)}٪ على ${o.m} شهراً</p><label for="amt">المبلغ الذي استثمرته (ر.س)</label><input class="in" id="amt" inputmode="decimal" placeholder="مثلاً 1000" aria-describedby="amt-err"><p class="s" id="amt-err" style="margin:0;color:#B42318" role="alert"></p><div class="row"><button type="button" class="btn" data-act="confirmoffer" data-k="${o.id}">أضف إلى محفظتي</button><button type="button" class="ghost" data-act="close">إلغاء</button></div>`,
+        `<p class="s" style="margin:0">${o.n} · ${PF[o.pf]} · عائد الاستثمار ${nf.format(o.roi)}٪ على ${M.mo(o.m)}</p><label for="amt">المبلغ الذي استثمرته (ر.س)</label><input class="in" id="amt" inputmode="decimal" placeholder="مثلاً 1000" aria-describedby="amt-err"><p class="s" id="amt-err" style="margin:0;color:#B42318" role="alert"></p><div class="row"><button type="button" class="btn" data-act="confirmoffer" data-k="${o.id}">أضف إلى محفظتي</button><button type="button" class="ghost" data-act="close">إلغاء</button></div>`,
       );
     } else if (a === 'confirmoffer') {
       const o = OFFERS.find((x) => x.id === k),
